@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر رانسي الشامل</title>
+    <style>
+        /* إعدادات المتجر الأساسي */
+        body {
+            background-color: #272727;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            direction: rtl;
+            transition: background-color 0.5s ease;
+            font-family: sans-serif;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1020px;
+        }
+
+        .header-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1020 / 914; 
+        }
+
+        .img-box-1 { width: 100%; position: relative; z-index: 5; aspect-ratio: 1020 / 690; }
+        .img-box-2 {
+            width: 100%; position: absolute; bottom: 0; z-index: 1; aspect-ratio: 1020 / 224;
+            animation: slideInFromTop 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes slideInFromTop {
+            0% { transform: translateY(-80%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .img-box-3 { width: 60%; max-width: 518px; margin-top: 20px; aspect-ratio: 518 / 224; }
+        .img-box-4 { width: 50%; max-width: 365px; margin-top: 40px; margin-bottom: 20px; aspect-ratio: 365 / 57; }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px; 
+            width: 90%;
+            max-width: 760px;
+            margin-bottom: 60px;
+        }
+
+        .img-box-grid { width: 100%; aspect-ratio: 365 / 380; cursor: pointer; }
+        .active-link:hover { transform: scale(1.05); transition: 0.3s; }
+
+        /* إعدادات واجهات الخدمات (موحدة لكل الأقسام) */
+        .wrapper-services {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 1020px;
+            padding: 20px 0;
+        }
+
+        .header-section { width: 100%; max-width: 924px; aspect-ratio: 924 / 471; }
+        .title-section { width: 100%; max-width: 407px; aspect-ratio: 407 / 98; margin: 30px 0; }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 90%;
+            max-width: 830px;
+        }
+
+        .item-service { width: 100%; aspect-ratio: 407 / 404; }
+
+        .back-btn {
+            align-self: flex-start;
+            margin: 10px;
+            padding: 10px 20px;
+            background: #e1306c; /* لون إنستقرام */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .fb-theme { background: #1877F2; } /* لون فيسبوك للزر */
+
+        /* تنسيق عام للصور */
+        img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        @media (max-width: 480px) {
+            .services-container, .grid-services { gap: 10px; }
+            .img-box-3, .img-box-4 { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الواجهة الرئيسية للمتجر -->
+    <div class="wrapper" id="main-store">
+        <div class="header-box">
+            <div class="img-box-1">
+                <img src="https://i.ibb.co/n8MttK5x/Img1.png" alt="صورة 1">
+            </div>
+            <div class="img-box-2">
+                <img src="https://i.ibb.co/RpPK2xNW/Img2.png" alt="صورة 2">
+            </div>
+        </div>
+
+        <div class="img-box-3">
+            <img src="https://i.ibb.co/KpG8X49d/Img3.png" alt="صورة 3">
+        </div>
+
+        <div class="img-box-4">
+            <img src="https://i.ibb.co/0yKS2cVy/Img4.png" alt="صورة 4">
+        </div>
+
+        <div class="services-container">
+            <!-- فتح إنستقرام -->
+            <div class="img-box-grid active-link" onclick="openServices('instagram-services')">
+                <img src="https://i.ibb.co/5gB5Ct3c/Img6.png" alt="خدمات إنستقرام">
+            </div>
+            <!-- فتح فيسبوك -->
+            <div class="img-box-grid active-link" onclick="openServices('facebook-services')">
+                <img src="https://i.ibb.co/4wSx8zxM/Img5.png" alt="خدمات فيسبوك">
+            </div>
+            <div class="img-box-grid">
+                <img src="https://i.ibb.co/7JfHW5HL/Img8.png" alt="صورة 8">
+            </div>
+            <div class="img-box-grid">
+                <img src="https://i.ibb.co/zT5vkNf0/Img7.png" alt="صورة 7">
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة خدمات إنستقرام -->
+    <div class="wrapper-services" id="instagram-services">
+        <button class="back-btn" onclick="backToMain()">العودة للمتجر الرئيسي</button>
+        <div class="header-section">
+            <img src="https://i.ibb.co/5xwbXtJv/Imgg1.png" alt="هيدر إنستقرام">
+        </div>
+        <div class="title-section">
+            <img src="https://i.ibb.co/cXtndrSd/imgg2.png" alt="اختر الخدمة">
+        </div>
+        <div class="grid-services">
+            <div class="item-service"><img src="https://i.ibb.co/5Xckj4bq/imgg3.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/XrY8Fqf8/imgg4.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/XZDNyyTC/imgg5.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/99584Kdg/imgg6.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/PGg9H67b/imgg7.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/tP8HpQky/imgg8.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/HT3fn9jX/imgg9.webp" style="width: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- واجهة خدمات فيسبوك -->
+    <div class="wrapper-services" id="facebook-services">
+        <button class="back-btn fb-theme" onclick="backToMain()">العودة للمتجر الرئيسي</button>
+        <div class="header-section">
+            <img src="https://i.ibb.co/GZ3P508/fb1.webp" alt="هيدر فيسبوك">
+        </div>
+        <div class="title-section">
+            <img src="https://i.ibb.co/C3pzyCnq/fb2.png" alt="اختر الخدمة">
+        </div>
+        <div class="grid-services">
+            <div class="item-service"><img src="https://i.ibb.co/3yWBvmCj/fb3.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/gFrqC6V0/fb4.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/S4rgwHBj/fb5.webp"></div>
+            <div class="item-service"><img src="https://i.ibb.co/Rpv9GWWp/fb6.webp"></div>
+        </div>
+    </div>
+
+    <script>
+        function openServices(serviceId) {
+            document.getElementById('main-store').style.display = 'none';
+            document.querySelectorAll('.wrapper-services').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(serviceId).style.display = 'flex';
+            document.body.style.backgroundColor = "#ffffff"; 
+            window.scrollTo(0, 0);
+        }
+
+        function backToMain() {
+            document.getElementById('main-store').style.display = 'flex';
+            document.querySelectorAll('.wrapper-services').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.body.style.backgroundColor = "#272727"; 
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
